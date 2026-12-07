@@ -31,16 +31,6 @@ single = true
 to = "info_player_start"
 single = true
 
-# Solid geometry SurfsUp has no class for joins the world.
-[classes.func_wall]
-world = true
-
-[classes.func_brush]
-world = true
-
-[classes.func_wall_toggle]
-world = true
-
 # Counter-Strike game modes and engine helpers mean nothing in SurfsUp.
 [classes.func_buyzone]
 drop = true

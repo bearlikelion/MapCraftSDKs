@@ -2,6 +2,10 @@
 
 @SolidClass = worldspawn : "World"
 [
+	message(string) : "Map title" : "" : "The map's name on SurfsUp's loading screen and in the Workshop; the file name is used when this is empty."
+	author(string) : "Created by" : "" : "Who made the map. For a port, the original mapper."
+	ported_by(string) : "Ported by" : "" : "Who ported the map from another game; leave it empty for an original map."
+	ported_from(string) : "Ported from" : "" : "The file the map was ported from; importing a BSP fills this in."
 	_lightmap_scale(float) : "Lightmap scale" : "64" : "World units per luxel of baked lighting, not a texture size: 16 is sharp, 64 is soft and 1 is the smallest. Smaller is slower to bake and larger in the game, which takes at most 64 MB of it. A face's own lightmap scale wins."
 	_lightmap_extra(choices) : "Lightmap samples" : 1 : "Samples baked per luxel and averaged, for smoother shadow edges at the cost of bake time. Automatic bakes always take one." = [ 1 : "1" 2 : "2 x 2" 4 : "4 x 4" ]
 	_lightmap_soft(integer) : "Lightmap softening" : 0 : "Luxels on every side each baked luxel is averaged with, 0 to 8, which blurs shadow edges."
