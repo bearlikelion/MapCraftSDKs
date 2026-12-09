@@ -67,4 +67,5 @@ steps = [
 
 [workshop]
 app = 3454830
+# A tag spelled like a value of the world's Game mode is set from it, not by hand.
 tags = ["Map", "Surf", "Bhop", "Jump", "Climb"]

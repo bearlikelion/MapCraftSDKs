@@ -3,6 +3,7 @@
 @SolidClass = worldspawn : "World"
 [
 	message(string) : "Map title" : "" : "The map's name on SurfsUp's loading screen and in the Workshop; the file name is used when this is empty."
+	game_mode(choices) : "Game mode" : "surf" : "How SurfsUp plays the map, and its tag in the Workshop. A map that never set this is judged by its name: bhop_, kz_, climb_ and jump_ maps are not surf maps." = [ "surf" : "Surf" "bhop" : "Bhop" "climb" : "Climb" "jump" : "Long Jump" ]
 	author(string) : "Created by" : "" : "Who made the map. For a port, the original mapper."
 	ported_by(string) : "Ported by" : "" : "Who ported the map from another game; leave it empty for an original map."
 	ported_from(string) : "Ported from" : "" : "The file the map was ported from; importing a BSP fills this in."
@@ -191,6 +192,16 @@
 	glow_mix(float) : "Glow mix" : "0.05" : "0 to 1, used by the Mix blend mode."
 	glow_blend_mode(choices) : "Glow blend mode" : 1 = [ 0 : "Additive" 1 : "Screen" 2 : "Softlight" 3 : "Replace" 4 : "Mix" ]
 
+]
+
+@PointClass size(-16 -16 -16, 16 16 16) color(0 0 255) = sky_camera : "A ported map's 3D skybox: the game draws the group holding this behind the map, scaled up around this point."
+[
+	scale(integer) : "3D skybox scale" : 16 : "How many times bigger the game draws the skybox."
+	fogenable(boolean) : "Fog" : 0 : "Fog over the 3D skybox only."
+	fogcolor(color255) : "Fog color" : "255 255 255"
+	fogstart(float) : "Fog start" : "2000" : "Where the fog begins, in units at the map's own size."
+	fogend(float) : "Fog end" : "8000" : "Where the fog is thickest, in units at the map's own size."
+	fogmaxdensity(float) : "Fog density" : "1" : "How much the fog covers at its end, 0 to 1."
 ]
 
 @BaseClass = BakedLight
