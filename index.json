@@ -6,15 +6,15 @@
     {
       "id": "cstrike",
       "name": "Counter-Strike: Source",
-      "version": "5",
+      "version": "6",
       "description": "Valve's Counter-Strike: Source: .vmf import and export, the game's materials, and vbsp, vvis and vrad compiles, native on Linux.",
       "author": "",
       "license": "",
       "homepage": "",
-      "download": "https://github.com/bearlikelion/MapCraftSDKs/releases/download/cstrike-5/cstrike-5.zip",
-      "sha256": "1d760cc1bef1c013f85841ea9a31e3a7e799fa9168cc42dac058155bf17c2ffb",
-      "size": 366010,
-      "min_mapcraft": "0.5.0",
+      "download": "https://github.com/bearlikelion/MapCraftSDKs/releases/download/cstrike-6/cstrike-6.zip",
+      "sha256": "7af0f74a38b5d7c053b8982e9b6aa60d4f19993300203556c38d7f8835386888",
+      "size": 439760,
+      "min_mapcraft": "0.7.1",
       "plugins": [
         "source",
         "source-bsp"
@@ -24,15 +24,15 @@
     {
       "id": "everquest",
       "name": "EverQuest",
-      "version": "1",
+      "version": "2",
       "description": "EverQuest zones: S3D import with the zone's textures, placed objects and lights, in EverQuest's own coordinates.",
       "author": "",
       "license": "",
       "homepage": "",
-      "download": "https://github.com/bearlikelion/MapCraftSDKs/releases/download/everquest-1/everquest-1.zip",
-      "sha256": "5dc8d24da2f6ea246bbaa306a76b157c907eecd6a4e18d9c38df0863e51f12f0",
-      "size": 137609,
-      "min_mapcraft": "0.6.0",
+      "download": "https://github.com/bearlikelion/MapCraftSDKs/releases/download/everquest-2/everquest-2.zip",
+      "sha256": "4e3716e4110307996d254fd3b441a6b743f67ecb2e2850386829b29714dab0ea",
+      "size": 138597,
+      "min_mapcraft": "0.7.1",
       "plugins": [
         "everquest"
       ],
