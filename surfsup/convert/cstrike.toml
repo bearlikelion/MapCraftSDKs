@@ -6,6 +6,13 @@ to = "teleport_zone"
 keys = { target = "next_stage", filtername = "filter_name" }
 remove = ["landmark", "spawnflags", "StartDisabled"]
 
+# Autobhop triggers, named autobhop, bhop_zone and the like, mark where floors do not reset the run.
+[classes.trigger_multiple]
+to = "bhop_zone"
+names = ["bhop"]
+not_names = ["nobhop", "no_bhop", "prevention", "tp_bhop"]
+remove = ["wait", "spawnflags", "StartDisabled", "startdisabled"]
+
 [classes.info_teleport_destination]
 to = "teleport_destination"
 
