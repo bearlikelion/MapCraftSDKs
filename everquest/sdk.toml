@@ -1,6 +1,6 @@
 id = "everquest"
 name = "EverQuest"
-version = "1"
+version = "2"
 description = "EverQuest zones: S3D import with the zone's textures, placed objects and lights, in EverQuest's own coordinates."
 plugins = ["everquest"]
 # Zones keep EverQuest's units, about a foot each, so locations match the game's /loc and server databases.
