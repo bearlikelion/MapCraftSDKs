@@ -57,6 +57,10 @@
 	disabled_in_freestyle(boolean) : "Disabled in freestyle" : 0 : "Freestyle players pass through, for bounds that only guard the timed route."
 ]
 
+@SolidClass base(Zone) color(255 0 255) = zone_distance : "Long Jump: measures the jump from where the player enters it to where they first land."
+[
+]
+
 @SolidClass base(Zone) color(0 160 255) = zone_split : "Records a split time."
 [
 	split_index(integer) : "Split index" : -1 : "Order from 0 at the first split after the start; keep it stable, as scores store splits by position."
@@ -239,7 +243,7 @@
 
 @AutoVisGroup = "Zones"
 [
-	"Timing" [ "zone_start" "zone_finish" "zone_split" ]
+	"Timing" [ "zone_start" "zone_finish" "zone_split" "zone_distance" ]
 	"Teleports" [ "teleport_zone" "zone_point_tp" "teleport_destination" ]
 	"Hazards" [ "kill_box" "zone_respawn" ]
 	"Movement" [ "zone_booster" "zone_checkpoint" "bhop_zone" ]
