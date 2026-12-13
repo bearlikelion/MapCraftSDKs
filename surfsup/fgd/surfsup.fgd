@@ -3,7 +3,7 @@
 @SolidClass = worldspawn : "World"
 [
 	message(string) : "Map title" : "" : "The map's name on SurfsUp's loading screen and in the Workshop; the file name is used when this is empty."
-	game_mode(choices) : "Game mode" : "surf" : "How SurfsUp plays the map, and its tag in the Workshop. A map that never set this is judged by its name: bhop_, kz_, climb_ and jump_ maps are not surf maps." = [ "surf" : "Surf" "bhop" : "Bhop" "climb" : "Climb" "jump" : "Long Jump" ]
+	game_mode(choices) : "Game mode" : "surf" : "How SurfsUp plays the map, and its tag in the Workshop. A map that never set this is judged by its name: bhop_, kz_, climb_, jump_ and strafe_ maps are not surf maps." = [ "surf" : "Surf" "bhop" : "Bhop" "climb" : "Climb" "jump" : "Long Jump" "strafe" : "Strafe" ]
 	author(string) : "Created by" : "" : "Who made the map. For a port, the original mapper."
 	ported_by(string) : "Ported by" : "" : "Who ported the map from another game; leave it empty for an original map."
 	ported_from(string) : "Ported from" : "" : "The file the map was ported from; importing a BSP fills this in."

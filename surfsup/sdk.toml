@@ -1,6 +1,6 @@
 id = "surfsup"
 name = "SurfsUp"
-version = "16"
+version = "17"
 description = "Surf maps for SurfsUp: the Surf Ramp generator, start, split and finish zones, the game's materials and Play in SurfsUp."
 plugins = ["godot", "source-bsp", "surfsup"]
 fgd = ["fgd/surfsup.fgd"]
@@ -68,4 +68,4 @@ steps = [
 [workshop]
 app = 3454830
 # A tag spelled like a value of the world's Game mode is set from it, not by hand.
-tags = ["Map", "Surf", "Bhop", "Jump", "Climb"]
+tags = ["Map", "Surf", "Bhop", "Jump", "Climb", "Strafe"]
