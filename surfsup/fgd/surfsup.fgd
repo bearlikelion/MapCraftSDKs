@@ -34,6 +34,7 @@
 @SolidClass base(Zone) color(0 255 0) = zone_start : "Starts the run timer when the player leaves it."
 [
 	course_id(integer) : "Course" : 0 : "0 is the main course, higher numbers are bonuses."
+	bhop_bonus(boolean) : "Bhop bonus" : 0 : "Play this bonus (Course 1 or higher) as bunny hop: its floors do not reset the run, the ground keeps its friction and W Guard is off."
 	play_sfx(boolean) : "Play sound" : 1
 	run_direction(vector) : "Run direction" : "0 0 0" : "The way the course runs; leaving against it does not start a run. 0 0 0 lets any exit start one."
 ]
