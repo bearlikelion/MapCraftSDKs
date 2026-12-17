@@ -1,10 +1,11 @@
 # Counter-Strike: Source maps converted to SurfsUp, from File > Switch SDK's Convert or a BSP import.
 # Start, finish, stage and split zones are not entities in CS:S surf maps; the server's timer keeps them, so place them with Zone from Selection.
 
+# A landmark teleport keeps its landmark, the zone's Offset from.
 [classes.trigger_teleport]
 to = "teleport_zone"
 keys = { target = "next_stage", filtername = "filter_name" }
-remove = ["landmark", "spawnflags", "StartDisabled"]
+remove = ["spawnflags", "StartDisabled"]
 
 # Autobhop triggers, named autobhop, bhop_zone and the like, mark where floors do not reset the run.
 [classes.trigger_multiple]

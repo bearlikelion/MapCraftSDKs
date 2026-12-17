@@ -79,6 +79,7 @@
 	do_not_set_spawn(boolean) : "Keep respawn" : 0 : "Leave the player's respawn point alone instead of moving it to the destination."
 	kill_velocity(boolean) : "Kill velocity" : 0 : "Stop the player."
 	keep_offset(boolean) : "Keep offset" : 0 : "Carry the player's offset from the teleport over to the destination."
+	landmark(target_destination) : "Offset from" : "" : "Carry the player's offset from this entity over to the destination, with their view and speed, as a Source landmark teleport does."
 	align_to_spawn(boolean) : "Align to destination" : 1 : "Turn the player to face the way the destination faces."
 	cancel_run(boolean) : "Cancel run" : 0 : "End the run; for teleports that leave the course. Stage teleports leave it off."
 	to_current_stage(boolean) : "Back to current stage" : 0 : "Mid-run, send the player to the start of their current stage instead: a catcher for staged maps."
