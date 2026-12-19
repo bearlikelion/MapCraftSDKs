@@ -8,9 +8,9 @@ Quake III Arena itself, its pk3 files, textures, shaders and models stay in your
 
 1. Install the SDK from File > SDK Manager…, which brings its plugin.
    In a MapCraft source checkout, `cargo xtask plugins` builds `quake.wasm` into `sdks/quake3/plugins` instead.
-2. Get q3map2 from [netradiant-custom](https://github.com/Garux/netradiant-custom/releases), the only q3map2 that reads the Valve220 `.map` format MapCraft writes.
-   - On Linux, unpack `netradiant-custom-<date>-linux-x86_64.7z`, run `./NetRadiant-Custom-x86_64.AppImage --appimage-extract`, and use `squashfs-root/usr/bin/q3map2.x86_64`.
-   - On Windows, unpack the zip and use `q3map2.exe`.
+2. Get q3map2, the Quake 3 map compiler; any build works, such as the ones with [netradiant-custom](https://github.com/Garux/netradiant-custom/releases), NetRadiant or GtkRadiant.
+   - netradiant-custom on Linux: unpack `netradiant-custom-<date>-linux-x86_64.7z`, run `./NetRadiant-Custom-x86_64.AppImage --appimage-extract`, and use `squashfs-root/usr/bin/q3map2.x86_64`.
+   - netradiant-custom on Windows: unpack the zip and use `q3map2.exe`.
 3. Get [ioquake3](https://ioquake3.org/), or build it from its source; any Quake 3 engine that takes `+set` and `+devmap` works.
 4. Open the SDK in MapCraft and set its paths:
    - **Quake III Arena folder**: the folder holding `baseq3`, such as Steam's `steamapps/common/Quake 3 Arena`; Steam builds of MapCraft find it themselves.
@@ -26,7 +26,8 @@ Quake III Arena itself, its pk3 files, textures, shaders and models stay in your
   - The browser shows small previews; a map's own textures load full size.
 - **Entities**: the game's items, weapons, ammo, powerups, spawn points, movers, triggers, targets, capture the flag entities, `light`, `misc_model` and `func_group`, with q3map2's light and lightmap keys on the world, lights, models and groups.
 - **Models**: items, weapons, flags and `misc_model` entities show their MD3 models (first frame, every surface with its shader's picture); the Models tab lists `models/mapobjects` and places them as `misc_model`.
-- **Exporting `.map` files** (File > Export > Quake map (Valve220), and the first step of the compile profiles): Valve220 faces, which netradiant-custom's q3map2 reads; layers and groups become TrenchBroom `func_group` entities, which q3map2 merges into the world; trigger brushes get `common/trigger`.
+- **Exporting `.map` files** (File > Export > Quake 3 map (brush primitives), and the first step of the compile profiles): Quake 3's brush primitives, which every q3map2 reads, keeping each face's texture alignment exactly; layers and groups become TrenchBroom `func_group` entities, which q3map2 merges into the world; trigger brushes get `common/trigger`.
+  Brush primitives count in texels, so a texture missing from the game's files is sized 64 by 64, which may differ from q3map2's own guess.
 - **Importing `.map` files** (File > Import > Quake map): Quake 3's own formats (axial faces with their content and surface flags, brush primitives `brushDef`) as well as Valve220 and Quake's.
   Brush primitive alignment is converted using each texture's size from the game.
 - **Compiling**: "Compile" exports the map to a `build` folder beside it, runs q3map2's BSP, vis and light stages, and copies the BSP into `baseq3/maps`; "Build and play" then starts the engine on it with `+devmap`, cheats on.

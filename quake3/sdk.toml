@@ -36,7 +36,7 @@ kind = "file"
 [[compile]]
 name = "Compile"
 steps = [
-    { export = "map", to = "${map_dir}/build/${map_name}.map" },
+    { export = "q3map", to = "${map_dir}/build/${map_name}.map" },
     { run = "${q3map2}", args = ["-fs_basepath", "${quake3}", "-fs_game", "baseq3", "-meta", "${map_dir}/build/${map_name}.map"], cwd = "${map_dir}/build" },
     { run = "${q3map2}", args = ["-fs_basepath", "${quake3}", "-fs_game", "baseq3", "-vis", "-saveprt", "${map_dir}/build/${map_name}.bsp"], cwd = "${map_dir}/build" },
     { run = "${q3map2}", args = ["-fs_basepath", "${quake3}", "-fs_game", "baseq3", "-light", "-fast", "-patchshadows", "-samples", "2", "-filter", "-bounce", "2", "${map_dir}/build/${map_name}.bsp"], cwd = "${map_dir}/build" },
@@ -46,7 +46,7 @@ steps = [
 [[compile]]
 name = "Build and play"
 steps = [
-    { export = "map", to = "${map_dir}/build/${map_name}.map" },
+    { export = "q3map", to = "${map_dir}/build/${map_name}.map" },
     { run = "${q3map2}", args = ["-fs_basepath", "${quake3}", "-fs_game", "baseq3", "-meta", "${map_dir}/build/${map_name}.map"], cwd = "${map_dir}/build" },
     { run = "${q3map2}", args = ["-fs_basepath", "${quake3}", "-fs_game", "baseq3", "-vis", "-saveprt", "${map_dir}/build/${map_name}.bsp"], cwd = "${map_dir}/build" },
     { run = "${q3map2}", args = ["-fs_basepath", "${quake3}", "-fs_game", "baseq3", "-light", "-fast", "-patchshadows", "-samples", "2", "-filter", "-bounce", "2", "${map_dir}/build/${map_name}.bsp"], cwd = "${map_dir}/build" },
@@ -59,7 +59,7 @@ steps = [
 name = "Bake lighting"
 bake = "${map_name}.bsp"
 steps = [
-    { export = "map", to = "${map_dir}/${map_name}.map" },
+    { export = "q3map", to = "${map_dir}/${map_name}.map" },
     { run = "${q3map2}", args = ["-fs_basepath", "${quake3}", "-fs_game", "baseq3", "-meta", "${map_dir}/${map_name}.map"], cwd = "${map_dir}" },
     { run = "${q3map2}", args = ["-fs_basepath", "${quake3}", "-fs_game", "baseq3", "-light", "-fast", "-patchshadows", "${map_dir}/${map_name}.bsp"], cwd = "${map_dir}" },
 ]
