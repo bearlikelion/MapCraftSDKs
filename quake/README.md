@@ -59,7 +59,7 @@ Quake itself, its PAK files and its palette stay in your own install and are nev
 ## What doesn't work yet
 
 - **TrenchBroom layer settings** such as "omit from export", hiding, locking and sort order are not kept; layers become plain groups.
-- Quake 3 brush primitives and patches, Quake 2 surface flags, textures inside BSP files, and WADs a map's `wad` key names outside the SDK's folders and the Texture folders list (add those under Texture folders).
+- Quake 3 curved patches (Quake 3 brush primitives import; the Quake III Arena SDK covers the rest of Quake 3), Quake 2 surface flags, textures inside BSP files, and WADs a map's `wad` key names outside the SDK's folders and the Texture folders list (add those under Texture folders).
 - Displaced faces are written flat, with a warning in the Output panel, and entity connections are not exported, since Quake has neither.
 
 ## Attribution

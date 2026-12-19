@@ -1,0 +1,573 @@
+// Quake III Arena (baseq3) entities for MapCraft, written for this SDK.
+// Entity names, keys and flag bits follow the game and q3map2; the descriptions are original.
+
+@SolidClass = worldspawn : "The level itself."
+[
+	message(string) : "Level name" : : "Shown while the level loads."
+	music(sound) : "Music" : : "A music file played through the level, such as music/sonic1.wav."
+	gravity(integer) : "Gravity" : 800
+	enableDust(choices) : "Dust" : 0 : "Footsteps kick up dust from surfaces that allow it." =
+	[
+		0 : "Off"
+		1 : "On"
+	]
+	enableBreath(choices) : "Cold breath" : 0 : "Players' breath shows." =
+	[
+		0 : "Off"
+		1 : "On"
+	]
+	_ambient(float) : "Ambient light" : 0 : "Light added to every surface by the light compiler."
+	_minlight(float) : "Minimum light" : 0 : "The darkest any surface gets."
+	_color(color1) : "Ambient color" : "1 1 1" : "Tints the ambient and minimum light."
+	gridsize(string) : "Light grid size" : "64 64 128" : "Spacing of the light samples that light players and items."
+	_blocksize(string) : "Block size" : "1024 1024 1024" : "How q3map2 splits the world into blocks for vis; 0 turns splitting off."
+	_lightmapscale(float) : "Lightmap scale" : 1 : "Luxel size for the whole map; below 1 is sharper and bigger."
+]
+
+// Base classes.
+
+@BaseClass = Targetname
+[
+	targetname(target_source) : "Name" : : "What triggers and buttons call this entity."
+]
+
+@BaseClass = Target
+[
+	target(target_destination) : "Target" : : "Entities to fire."
+]
+
+@BaseClass = Facing
+[
+	angle(integer) : "Facing" : 0 : "Yaw in degrees."
+]
+
+@BaseClass = GameTypes
+[
+	notfree(choices) : "Leave out of free for all" : 0 : "Also leaves it out of tournament games." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	notteam(choices) : "Leave out of team games" : 0 : "Team deathmatch and capture the flag." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	notsingle(choices) : "Leave out of single player" : 0 =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	gametype(string) : "Only in game types" : : "Game types it appears in, such as ffa tournament team ctf; empty is all of them."
+]
+
+@BaseClass base(Targetname, Target, GameTypes) color(76 76 255) size(-16 -16 -16, 16 16 16) = Item
+[
+	spawnflags(flags) =
+	[
+		1 : "Suspended" : 0 : "Hangs where it is placed instead of falling to the floor."
+	]
+	wait(float) : "Respawn time" : 0 : "Seconds before it comes back; 0 uses the item's own time, -1 never."
+	random(float) : "Respawn variance" : 0 : "Seconds the respawn time may change either way."
+	count(integer) : "Amount" : 0 : "Health, armor or ammo it gives; 0 uses the item's own amount."
+	team(string) : "Item team" : : "Of items sharing a team name, one at a time is in the level."
+]
+
+@BaseClass base(Item) = Powerup
+[
+	noglobalsound(choices) : "Quiet respawn" : 0 : "Its respawn is not announced to every player." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@BaseClass base(Targetname) color(0 128 204) = Mover
+[
+	model2(studio) : "Extra model" : : "An .md3 model drawn with the brushes."
+	color(color1) : "Glow color" : : "Color of light it gives off as it moves; setting it or Glow radius makes it glow."
+	light(float) : "Glow radius" : : "Radius of that light, 100 when only the color is set; the light compiler does not see it."
+]
+
+@BaseClass = Damage
+[
+	dmg(integer) : "Damage when blocked" : 2
+]
+
+// Player starts and markers.
+
+@PointClass base(Facing, Target) color(255 0 255) size(-16 -16 -24, 16 16 32) = info_player_deathmatch : "A deathmatch spawn point; fires its targets when someone spawns there."
+[
+	spawnflags(flags) =
+	[
+		1 : "Initial" : 0 : "Players entering the game spawn on an initial point first."
+	]
+	nobots(choices) : "No bots" : 0 =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	nohumans(choices) : "No humans" : 0 =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass base(Facing, Target) color(255 0 0) size(-16 -16 -24, 16 16 32) = info_player_start : "A spawn point, the same as info_player_deathmatch."
+[]
+
+@PointClass base(Target) color(255 0 255) size(-16 -16 -24, 16 16 32) = info_player_intermission : "Where the camera sits for the end of match scores; target an info_notnull to aim it."
+[
+	angles(string) : "View angles" : : "Pitch, yaw and roll, used without a target."
+]
+
+@PointClass base(Targetname) color(0 128 0) size(-4 -4 -4, 4 4 4) = info_null : "A position the light compiler aims spotlights at; removed when the level starts."
+[]
+
+@PointClass base(Targetname) color(0 128 0) size(-4 -4 -4, 4 4 4) = info_notnull : "A position for the game to aim at, such as the top of a jump pad's arc."
+[]
+
+@PointClass base(Targetname) color(0 128 0) size(-4 -4 -4, 4 4 4) = info_camp : "A position for the map tools to aim at; removed when the level starts."
+[]
+
+@PointClass base(Targetname) color(0 128 0) size(-4 -4 -4, 4 4 4) = target_position : "A position for the game to aim at, such as a teleporter's exit or a jump pad's apex."
+[]
+
+@PointClass color(0 128 0) size(-8 -8 -8, 8 8 8) = target_location : "Names the part of the level near it in team chat."
+[
+	message(string) : "Location name"
+	count(choices) : "Name color" : 0 =
+	[
+		0 : "White"
+		1 : "Red"
+		2 : "Green"
+		3 : "Yellow"
+		4 : "Blue"
+		5 : "Cyan"
+		6 : "Magenta"
+		7 : "White"
+	]
+]
+
+@PointClass base(Targetname) color(128 76 0) size(-8 -8 -8, 8 8 8) = path_corner : "A stop on a func_train's route."
+[
+	target(target_destination) : "Next stop"
+	speed(float) : "Speed to next stop" : : "Units per second to the next stop; empty keeps the train's speed."
+	wait(float) : "Wait" : 0 : "Seconds to pause here."
+]
+
+@PointClass base(Facing, Targetname) color(255 0 0) size(-32 -32 -24, 32 32 -16) = misc_teleporter_dest : "Where a teleporter sends players, facing its angle."
+[]
+
+// Lights.
+
+@PointClass base(Targetname) color(0 255 0) size(-8 -8 -8, 8 8 8) = light : "A light for q3map2; aimed at a target it becomes a spotlight."
+[
+	spawnflags(flags) =
+	[
+		1 : "Linear falloff" : 0 : "Dims evenly with distance instead of by the inverse square."
+	]
+	light(float) : "Brightness" : 300
+	_color(color1) : "Color" : "1 1 1"
+	target(target_destination) : "Spotlight target" : : "An info_null or other entity the spotlight points at."
+	radius(float) : "Spotlight radius" : 64 : "Radius of the spotlight's cone where it reaches the target."
+	_deviance(float) : "Soft shadow size" : 0 : "Spreads the light over a sphere this many units across for softer shadows."
+	_samples(integer) : "Soft shadow samples" : 1 : "Lights used to spread it; more is smoother and slower to compile."
+]
+
+// Models and effects.
+
+@PointClass base(Targetname) color(255 0 0) size(-16 -16 -16, 16 16 16) = misc_model : "An .md3 model q3map2 builds into the level as faces."
+[
+	model(studio) : "Model" : : "Path in the game's files, such as models/mapobjects/gargoyle.md3."
+	angles(string) : "Angles" : : "Pitch, yaw and roll."
+	modelscale(float) : "Scale" : 1
+	modelscale_vec(string) : "Scale per axis" : : "X, Y and Z scales, used instead of Scale."
+	_cs(choices) : "Casts shadows" : =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	_rs(choices) : "Receives shadows" : =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass base(Target) color(0 0 255) size(-8 -8 -8, 8 8 8) = misc_portal_surface : "Turns the nearest portal surface, within 64 units, into a view from the misc_portal_camera it targets, or a mirror without one."
+[]
+
+@PointClass base(Targetname, Target) color(0 0 255) size(-8 -8 -8, 8 8 8) = misc_portal_camera : "The view a misc_portal_surface shows, aimed at its target or by its angles."
+[
+	spawnflags(flags) =
+	[
+		1 : "Slow rotation" : 0
+		2 : "Fast rotation" : 0
+		4 : "No swing" : 0
+	]
+	angles(string) : "Angles"
+	roll(float) : "Roll" : 0 : "Degrees to turn the view around its direction."
+]
+
+@BaseClass base(Targetname, Target, Facing) color(255 0 0) size(-16 -16 -16, 16 16 16) = Shooter
+[
+	random(float) : "Spread" : 1 : "Degrees each shot may stray from its aim."
+]
+
+@PointClass base(Shooter) = shooter_rocket : "Fires a rocket at its target, or along its angle, each time it is used."
+[]
+
+@PointClass base(Shooter) = shooter_plasma : "Fires a plasma ball at its target, or along its angle, each time it is used."
+[]
+
+@PointClass base(Shooter) = shooter_grenade : "Fires a grenade at its target, or along its angle, each time it is used."
+[]
+
+// Brush entities.
+
+@SolidClass = func_group : "Brushes grouped for the editor; q3map2 merges them into the world."
+[
+	_lightmapscale(float) : "Lightmap scale" : 1 : "Luxel size for these brushes; below 1 is sharper."
+	_cs(choices) : "Casts shadows" : =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	_rs(choices) : "Receives shadows" : =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@SolidClass base(Mover, Damage, Facing) = func_door : "A sliding door; without a name it opens when touched."
+[
+	spawnflags(flags) =
+	[
+		1 : "Start open" : 0 : "Starts at its open position and closes when used."
+		4 : "Crusher" : 0 : "Keeps pushing whatever blocks it instead of going back."
+	]
+	speed(float) : "Speed" : 400
+	wait(float) : "Wait" : 2 : "Seconds open before closing; -1 stays open."
+	lip(float) : "Lip" : 8 : "How much of it stays showing once open."
+	health(integer) : "Health" : 0 : "When set, it must be shot open."
+	team(string) : "Door team" : : "Doors sharing a team name open together."
+]
+
+@SolidClass base(Mover, Damage) = func_plat : "A lift that rises when stepped on and drops when called; drawn raised so it lights evenly."
+[
+	speed(float) : "Speed" : 200
+	lip(float) : "Lip" : 8 : "How far it stands above its lowest position."
+	height(float) : "Travel" : : "How far it moves; empty is its own height."
+]
+
+@SolidClass base(Mover, Target, Facing) = func_button : "Moves along its angle when touched or shot and fires its targets."
+[
+	speed(float) : "Speed" : 40
+	wait(float) : "Wait" : 1 : "Seconds before it returns; -1 stays pressed."
+	lip(float) : "Lip" : 4
+	health(integer) : "Health" : 0 : "When set, it must be shot instead of touched."
+]
+
+@SolidClass base(Mover, Damage) = func_train : "Travels from path_corner to path_corner; needs an origin brush, and starts at its first target."
+[
+	spawnflags(flags) =
+	[
+		1 : "Start on" : 0
+		2 : "Toggle" : 0
+		4 : "Stops when blocked" : 0
+	]
+	target(target_destination) : "First stop"
+	speed(float) : "Speed" : 100
+	noise(sound) : "Moving sound" : : "A sound looped while it moves."
+]
+
+@SolidClass base(Mover) = func_static : "Brushes that move as one, for walls that appear or models that sit still."
+[]
+
+@SolidClass base(Mover, Damage) = func_rotating : "Spins around its origin brush, around the Z axis unless set otherwise."
+[
+	spawnflags(flags) =
+	[
+		4 : "X axis" : 0
+		8 : "Y axis" : 0
+	]
+	speed(float) : "Speed" : 100 : "Degrees per second."
+]
+
+@SolidClass base(Mover, Damage) = func_bobbing : "Bobs up and down, or along X or Y."
+[
+	spawnflags(flags) =
+	[
+		1 : "X axis" : 0
+		2 : "Y axis" : 0
+	]
+	height(float) : "Height" : 32 : "Distance it travels each way."
+	speed(float) : "Cycle" : 4 : "Seconds for a full bob."
+	phase(float) : "Phase" : 0 : "Where in the cycle it starts, from 0 to 1."
+]
+
+@SolidClass base(Mover, Damage) = func_pendulum : "Swings around its origin brush, north and south unless angled."
+[
+	speed(float) : "Swing" : 30 : "Degrees it swings each way."
+	phase(float) : "Phase" : 0 : "Where in the swing it starts, from 0 to 1."
+	angles(string) : "Angles" : : "Turns the direction it swings in."
+]
+
+@PointClass base(Targetname, Target) color(76 25 153) size(-8 -8 -8, 8 8 8) = func_timer : "Fires its targets over and over; using it turns it on and off."
+[
+	spawnflags(flags) =
+	[
+		1 : "Start on" : 0
+	]
+	wait(float) : "Interval" : 1 : "Seconds between firings."
+	random(float) : "Interval variance" : 1 : "Seconds each interval may change either way."
+]
+
+// Triggers.
+
+@SolidClass base(Targetname, Target) color(128 128 128) = trigger_multiple : "Fires its targets whenever a player touches it."
+[
+	spawnflags(flags) =
+	[
+		1 : "Red team only" : 0
+		2 : "Blue team only" : 0
+	]
+	wait(float) : "Wait" : "0.5" : "Seconds before it can fire again; -1 fires once."
+	random(float) : "Wait variance" : 0
+]
+
+@PointClass base(Target) color(128 128 128) size(-8 -8 -8, 8 8 8) = trigger_always : "Fires its targets once when the level starts."
+[]
+
+@SolidClass base(Target) color(128 128 128) = trigger_push : "A jump pad: throws players toward the target_position at the top of the arc."
+[]
+
+@SolidClass base(Target) color(128 128 128) = trigger_teleport : "A teleporter: sends players to the target_position or misc_teleporter_dest it targets."
+[
+	spawnflags(flags) =
+	[
+		1 : "Spectators only" : 0
+	]
+]
+
+@SolidClass base(Targetname) color(128 128 128) = trigger_hurt : "Hurts whatever touches it; using it turns it on and off."
+[
+	spawnflags(flags) =
+	[
+		1 : "Start off" : 0
+		4 : "Silent" : 0
+		8 : "No protection" : 0 : "Armor and the battle suit do not help."
+		16 : "Slow" : 0 : "Hurts once a second instead of every frame."
+	]
+	dmg(integer) : "Damage" : 5
+]
+
+// Targets.
+
+@PointClass base(Targetname, Target) color(255 0 0) size(-8 -8 -8, 8 8 8) = target_give : "Gives the player who used it the items it targets."
+[]
+
+@PointClass base(Targetname) color(255 0 0) size(-8 -8 -8, 8 8 8) = target_remove_powerups : "Takes away the powerups of the player who used it."
+[]
+
+@PointClass base(Targetname, Target) color(255 0 0) size(-8 -8 -8, 8 8 8) = target_delay : "Fires its targets after a wait."
+[
+	wait(float) : "Delay" : 1 : "Seconds to wait."
+	random(float) : "Delay variance" : 0
+]
+
+@PointClass base(Targetname) color(255 0 0) size(-8 -8 -8, 8 8 8) = target_score : "Gives the player who used it points."
+[
+	count(integer) : "Points" : 1
+]
+
+@PointClass base(Targetname) color(255 0 0) size(-8 -8 -8, 8 8 8) = target_print : "Prints a message on screen."
+[
+	spawnflags(flags) =
+	[
+		1 : "Red team" : 0
+		2 : "Blue team" : 0
+		4 : "Private" : 0 : "Only the player who used it sees it."
+	]
+	message(string) : "Message"
+]
+
+@PointClass base(Targetname) color(255 0 0) size(-8 -8 -8, 8 8 8) = target_speaker : "Plays a sound when used, or loops one."
+[
+	spawnflags(flags) =
+	[
+		1 : "Looping, on" : 0
+		2 : "Looping, off" : 0
+		4 : "Global" : 0 : "Heard at full volume across the level."
+		8 : "From the player" : 0 : "Plays on the player who used it."
+	]
+	noise(sound) : "Sound" : : "A sound file, such as sound/world/klaxon1.wav."
+	wait(float) : "Repeat every" : 0 : "Seconds between plays on its own; 0 only plays when used."
+	random(float) : "Repeat variance" : 0
+]
+
+@PointClass base(Targetname, Target) color(0 128 204) size(-8 -8 -8, 8 8 8) = target_laser : "A beam that hurts what it touches, aimed at its target or along its angles."
+[
+	spawnflags(flags) =
+	[
+		1 : "Start on" : 0
+	]
+	angles(string) : "Angles"
+	dmg(integer) : "Damage" : 1
+]
+
+@PointClass base(Targetname, Target) color(255 0 0) size(-8 -8 -8, 8 8 8) = target_teleporter : "Teleports the player who used it to its target."
+[]
+
+@PointClass base(Targetname, Target) color(128 128 128) size(-8 -8 -8, 8 8 8) = target_relay : "Passes being used on to its targets."
+[
+	spawnflags(flags) =
+	[
+		1 : "Red team only" : 0
+		2 : "Blue team only" : 0
+		4 : "One at random" : 0 : "Fires a single target picked at random."
+	]
+]
+
+@PointClass base(Targetname) color(128 128 128) size(-8 -8 -8, 8 8 8) = target_kill : "Kills the player who used it."
+[]
+
+@PointClass base(Targetname, Target) color(128 128 128) size(-8 -8 -8, 8 8 8) = target_push : "Throws the player who used it along its angles, or toward its target."
+[
+	spawnflags(flags) =
+	[
+		1 : "Bounce pad sound" : 0
+	]
+	angles(string) : "Angles"
+	speed(float) : "Speed" : 1000
+]
+
+// Capture the flag.
+
+@PointClass base(Facing) color(255 0 0) size(-16 -16 -16, 16 16 32) = team_CTF_redplayer : "Where red players start a capture the flag match."
+[]
+
+@PointClass base(Facing) color(0 0 255) size(-16 -16 -16, 16 16 32) = team_CTF_blueplayer : "Where blue players start a capture the flag match."
+[]
+
+@PointClass base(Facing, Target) color(255 0 0) size(-16 -16 -24, 16 16 32) = team_CTF_redspawn : "Where red players respawn in capture the flag."
+[]
+
+@PointClass base(Facing, Target) color(0 0 255) size(-16 -16 -24, 16 16 32) = team_CTF_bluespawn : "Where blue players respawn in capture the flag."
+[]
+
+@PointClass color(255 0 0) size(-16 -16 -16, 16 16 16) studio("models/flags/r_flag.md3") = team_CTF_redflag : "The red team's flag."
+[]
+
+@PointClass color(0 0 255) size(-16 -16 -16, 16 16 16) studio("models/flags/b_flag.md3") = team_CTF_blueflag : "The blue team's flag."
+[]
+
+// Armor and health.
+
+@PointClass base(Item) studio("models/powerups/armor/shard.md3") = item_armor_shard : "5 armor."
+[]
+
+@PointClass base(Item) studio("models/powerups/armor/armor_yel.md3") = item_armor_combat : "Yellow armor, 50."
+[]
+
+@PointClass base(Item) studio("models/powerups/armor/armor_red.md3") = item_armor_body : "Red armor, 100."
+[]
+
+@PointClass base(Item) studio("models/powerups/health/small_cross.md3") = item_health_small : "5 health, past 100."
+[]
+
+@PointClass base(Item) studio("models/powerups/health/medium_cross.md3") = item_health : "25 health."
+[]
+
+@PointClass base(Item) studio("models/powerups/health/large_cross.md3") = item_health_large : "50 health."
+[]
+
+@PointClass base(Item) studio("models/powerups/health/mega_cross.md3") = item_health_mega : "The mega health, 100 past 100."
+[]
+
+// Weapons.
+
+@PointClass base(Item) studio("models/weapons2/gauntlet/gauntlet.md3") = weapon_gauntlet : "The gauntlet."
+[]
+
+@PointClass base(Item) studio("models/weapons2/shotgun/shotgun.md3") = weapon_shotgun : "The shotgun."
+[]
+
+@PointClass base(Item) studio("models/weapons2/machinegun/machinegun.md3") = weapon_machinegun : "The machine gun."
+[]
+
+@PointClass base(Item) studio("models/weapons2/grenadel/grenadel.md3") = weapon_grenadelauncher : "The grenade launcher."
+[]
+
+@PointClass base(Item) studio("models/weapons2/rocketl/rocketl.md3") = weapon_rocketlauncher : "The rocket launcher."
+[]
+
+@PointClass base(Item) studio("models/weapons2/lightning/lightning.md3") = weapon_lightning : "The lightning gun."
+[]
+
+@PointClass base(Item) studio("models/weapons2/railgun/railgun.md3") = weapon_railgun : "The railgun."
+[]
+
+@PointClass base(Item) studio("models/weapons2/plasma/plasma.md3") = weapon_plasmagun : "The plasma gun."
+[]
+
+@PointClass base(Item) studio("models/weapons2/bfg/bfg.md3") = weapon_bfg : "The BFG10K."
+[]
+
+@PointClass base(Item) studio("models/weapons2/grapple/grapple.md3") = weapon_grapplinghook : "The grappling hook."
+[]
+
+// Ammo.
+
+@PointClass base(Item) studio("models/powerups/ammo/shotgunam.md3") = ammo_shells : "Shotgun shells."
+[]
+
+@PointClass base(Item) studio("models/powerups/ammo/machinegunam.md3") = ammo_bullets : "Machine gun bullets."
+[]
+
+@PointClass base(Item) studio("models/powerups/ammo/grenadeam.md3") = ammo_grenades : "Grenades."
+[]
+
+@PointClass base(Item) studio("models/powerups/ammo/plasmaam.md3") = ammo_cells : "Plasma cells."
+[]
+
+@PointClass base(Item) studio("models/powerups/ammo/lightningam.md3") = ammo_lightning : "Lightning gun ammo."
+[]
+
+@PointClass base(Item) studio("models/powerups/ammo/rocketam.md3") = ammo_rockets : "Rockets."
+[]
+
+@PointClass base(Item) studio("models/powerups/ammo/railgunam.md3") = ammo_slugs : "Railgun slugs."
+[]
+
+@PointClass base(Item) studio("models/powerups/ammo/bfgam.md3") = ammo_bfg : "BFG ammo."
+[]
+
+// Holdables and powerups.
+
+@PointClass base(Item) studio("models/powerups/holdable/teleporter.md3") = holdable_teleporter : "The personal teleporter, used later to jump to a spawn point."
+[]
+
+@PointClass base(Item) studio("models/powerups/holdable/medkit.md3") = holdable_medkit : "The medkit, used later to heal to 100."
+[]
+
+@PointClass base(Powerup) studio("models/powerups/instant/quad.md3") = item_quad : "Quad damage."
+[]
+
+@PointClass base(Powerup) studio("models/powerups/instant/enviro.md3") = item_enviro : "The battle suit."
+[]
+
+@PointClass base(Powerup) studio("models/powerups/instant/haste.md3") = item_haste : "Haste."
+[]
+
+@PointClass base(Powerup) studio("models/powerups/instant/invis.md3") = item_invis : "Invisibility."
+[]
+
+@PointClass base(Powerup) studio("models/powerups/instant/regen.md3") = item_regen : "Regeneration."
+[]
+
+@PointClass base(Powerup) studio("models/powerups/instant/flight.md3") = item_flight : "Flight."
+[]
