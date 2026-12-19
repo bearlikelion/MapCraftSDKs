@@ -25,7 +25,7 @@ prompt = "Quake III Arena folder (the one holding baseq3)"
 steam = { app = 2200 }
 
 [paths.q3map2]
-prompt = "q3map2 from netradiant-custom"
+prompt = "q3map2, the Quake 3 map compiler"
 kind = "file"
 
 [paths.engine]
