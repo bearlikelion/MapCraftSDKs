@@ -32,7 +32,7 @@ If a run fails after creating a release, delete that release and its tag, then r
 
 An SDK folder may hold a `logo.png` or `logo.jpg`, shown on the SDK's card in MapCraft; a wide picture such as a 460x215 Steam header fits best.
 The release workflow adds it to the entry as `"logo": "<id>/logo.jpg"`, a path relative to `index.json`.
-The Quake, Quake III Arena, Counter-Strike: Source and EverQuest logos are trademarks of id Software, Valve and Daybreak Game Company, used only to name the games those SDKs are for.
+The Quake, Quake III Arena, Counter-Strike: Source, EverQuest and Serious Sam HD logos are trademarks of id Software, Valve, Daybreak Game Company and Croteam, used only to name the games those SDKs are for.
 
 ## Publishing an SDK
 
