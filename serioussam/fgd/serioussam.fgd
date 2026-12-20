@@ -1,0 +1,225 @@
+// Serious Sam HD: The First Encounter entities, named and keyed as the serious plugin imports them.
+// Distances are meters, as in the game; times are seconds.
+
+@BaseClass = Named
+[
+	targetname(target_source) : "Name"
+]
+
+@BaseClass = EventType
+[
+	event(choices) : "Event" : 2 =
+	[
+		0 : "Start"
+		1 : "Stop"
+		2 : "Trigger"
+		3 : "Don't send"
+		4 : "Activate"
+		5 : "Deactivate"
+		6 : "Start environment"
+		7 : "Stop environment"
+		10 : "Stop blindness"
+		11 : "Stop deafness"
+		12 : "Teleport moving brush"
+	]
+]
+
+@PointClass base(Named) size(-16 -16 -16, 16 16 16) color(255 128 0) = Trigger : "Relays an event to up to ten targets, after waiting, or once every count times it is triggered."
+[
+	target01(target_destination) : "Target 1"
+	event01(integer) : "Event 1 (0 start, 1 stop, 2 trigger, 4 activate, 5 deactivate)" : 2
+	target02(target_destination) : "Target 2"
+	event02(integer) : "Event 2" : 2
+	target03(target_destination) : "Target 3"
+	event03(integer) : "Event 3" : 2
+	target04(target_destination) : "Target 4"
+	event04(integer) : "Event 4" : 2
+	target05(target_destination) : "Target 5"
+	event05(integer) : "Event 5" : 2
+	target06(target_destination) : "Target 6"
+	event06(integer) : "Event 6" : 2
+	target07(target_destination) : "Target 7"
+	event07(integer) : "Event 7" : 2
+	target08(target_destination) : "Target 8"
+	event08(integer) : "Event 8" : 2
+	target09(target_destination) : "Target 9"
+	event09(integer) : "Event 9" : 2
+	target10(target_destination) : "Target 10"
+	event10(integer) : "Event 10" : 2
+	message(string) : "Message shown"
+	message_time(float) : "Message seconds" : 3
+	score(integer) : "Score" : 0
+	wait(float) : "Wait before sending" : 0
+	auto_start(choices) : "Fire at level start" : 0 = [ 0 : "No" 1 : "Yes" ]
+	count(integer) : "Fires every this many triggers (a counter)" : 1
+	active(choices) : "Active" : 1 = [ 0 : "No" 1 : "Yes" ]
+]
+
+@SolidClass base(Named) color(255 160 0) = TouchField : "A volume that fires its enter target when a player walks in and its exit target when they leave."
+[
+	enter_target(target_destination) : "Enter target"
+	enter_event(integer) : "Enter event" : 2
+	exit_target(target_destination) : "Exit target"
+	exit_event(integer) : "Exit event" : 2
+	active(choices) : "Active" : 1 = [ 0 : "No" 1 : "Yes" ]
+	players_only(choices) : "Players only" : 1 = [ 0 : "No" 1 : "Yes" ]
+]
+
+@SolidClass base(Named) color(200 200 255) = MovingBrush : "Geometry that moves along its MovingBrushMarker route when triggered: doors, lifts, crushers, secret walls."
+[
+	target(target_destination) : "First marker"
+	auto_start(choices) : "Move at level start" : 0 = [ 0 : "No" 1 : "Yes" ]
+	speed(float) : "Speed (m/s)" : 1
+	wait(float) : "Wait at each marker" : 0
+	move_on_touch(choices) : "Moves when touched" : 0 = [ 0 : "No" 1 : "Yes" ]
+	block_action(choices) : "When blocked" : 0 = [ 0 : "Keep pushing" 1 : "Bounce back" 2 : "Skip marker" ]
+	block_damage(float) : "Block damage" : 10
+	players_only(choices) : "Players only" : 1 = [ 0 : "No" 1 : "Yes" ]
+	touch_target(target_destination) : "Touch target"
+	health(float) : "Health (-1 can't break)" : -1
+	blowup_target(target_destination) : "Target when broken"
+	sound_start(target_destination) : "Start sound"
+	sound_stop(target_destination) : "Stop sound"
+]
+
+@PointClass base(Named) size(-8 -8 -8, 8 8 8) color(200 200 255) = MovingBrushMarker : "A stop on a MovingBrush route."
+[
+	target(target_destination) : "Next marker"
+	speed(float) : "Speed to next (m/s, -1 keeps)" : -1
+	wait(float) : "Wait here" : 0
+	tick_target(target_destination) : "Target on arrival"
+	tick_event(integer) : "Arrival event" : 2
+	stop_target(target_destination) : "Target on stop"
+	stop_event(integer) : "Stop event" : 2
+]
+
+@PointClass base(Named) size(-16 -16 -16, 16 16 16) color(200 200 255) = DoorController : "Opens doors when a player comes within width by height meters; key locks it."
+[
+	target1(target_destination) : "Door wing 1"
+	target2(target_destination) : "Door wing 2"
+	width(float) : "Width (m)" : 4
+	height(float) : "Height (m)" : 4
+	players_only(choices) : "Players only" : 1 = [ 0 : "No" 1 : "Yes" ]
+	type(choices) : "Type" : 0 = [ 0 : "Auto" 1 : "Opens when triggered" 2 : "Locked by key" 3 : "Auto after triggered" ]
+	key(integer) : "Key number" : 0
+	locked_target(target_destination) : "Target when locked"
+	active(choices) : "Active" : 1 = [ 0 : "No" 1 : "Yes" ]
+]
+
+@PointClass base(Named) size(-16 -16 0, 16 16 64) color(128 0 255) = Teleport : "Moves a player who walks into its width by height meters to its target marker."
+[
+	target(target_destination) : "Destination"
+	width(float) : "Width (m)" : 3
+	height(float) : "Height (m)" : 5
+	active(choices) : "Active" : 1 = [ 0 : "No" 1 : "Yes" ]
+	players_only(choices) : "Players only" : 1 = [ 0 : "No" 1 : "Yes" ]
+]
+
+@PointClass base(Named) size(-16 -16 0, 16 16 64) color(128 0 255) = WorldLink : "Ends the level and loads the next world."
+[
+	world(string) : "World" : "Content/SeriousSamHD/Levels/00_Egypt/0_02_SandCanyon.wld"
+]
+
+@PointClass base(Named) size(-16 -16 0, 16 16 72) color(0 255 0) = ChapterInfo : "A checkpoint: where players restart, with the health, armor and weapons they get."
+[
+	m2(target_destination) : "Player start marker"
+	slHealth(integer) : "Health" : 100
+	slArmor(integer) : "Armor" : 0
+]
+
+@PointClass base(Named) size(-16 -16 0, 16 16 72) color(0 255 0) = SpawnMarker : "A deathmatch spawn point." []
+
+@PointClass base(Named) size(-24 -24 0, 24 24 80) color(255 0 0) = MultiSpawner : "Spawns one enemy of its template when triggered; its death target feeds counters."
+[
+	enemy(choices) : "Enemy" : "Kleer" =
+	[
+		"Kleer" : "Kleer skeleton"
+		"Kamikaze" : "Beheaded kamikaze"
+		"Rocketman" : "Beheaded rocketeer"
+		"Firecracker" : "Beheaded firecracker"
+		"Bomberman" : "Beheaded bomber"
+		"GnaarMale" : "Gnaar"
+		"GnaarFemale" : "Gnaar (female)"
+		"Arachnoid" : "Arachnoid"
+		"Harpy" : "Harpy"
+		"Gizmo" : "Marsh hopper"
+		"Werebull" : "Sirian werebull"
+		"WalkerRed" : "Biomech (small)"
+		"WalkerBlue" : "Biomech (major)"
+		"Reptiloid" : "Reptiloid"
+		"ReptiloidBig" : "Reptiloid highlander"
+		"ElectroFish" : "Electro fish"
+		"LavaElementalBig" : "Lava golem"
+		"Bighead" : "Bighead"
+	]
+	template(target_destination) : "Template character"
+	death_target(target_destination) : "Target on each death; the game keeps it on the template"
+]
+
+@PointClass base(Named) size(-24 -24 0, 24 24 80) color(255 0 0) = LeggedCharacter : "An enemy placed in the level."
+[
+	pppPuppetParams(string) : "Puppet file" : "Content/SeriousSamHD/Databases/Puppets/Enemies/Kleer.ep"
+	marker(target_destination) : "First EnemyMarker"
+	death_target(target_destination) : "Target on death"
+]
+
+@PointClass base(Named) size(-8 -8 -8, 8 8 8) color(255 64 64) = EnemyMarker : "A point an enemy walks or runs to, chained by next."
+[
+	next(target_destination) : "Next marker"
+	marker_range(float) : "Range (m)" : 0
+	run_to_marker(choices) : "Run to marker" : 2 = [ 0 : "Yes" 1 : "No" 2 : "Keep" ]
+	blind(choices) : "Blind" : 2 = [ 0 : "Yes" 1 : "No" 2 : "Keep" ]
+	deaf(choices) : "Deaf" : 2 = [ 0 : "Yes" 1 : "No" 2 : "Keep" ]
+]
+
+@PointClass base(Named) size(-16 -16 0, 16 16 32) color(0 160 255) = Item : "Base of pickups."
+[
+	target(target_destination) : "Target when picked up"
+]
+
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 64 64) = HealthItemXS : "Health pill, 1." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 64 64) = HealthItemS : "Small health, 10." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 64 64) = HealthItemM : "Medium health, 25." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 64 64) = HealthItemL : "Large health, 50." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 64 64) = HealthItemXL : "Super health, 100." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(64 160 255) = ArmorItemXS : "Armor shard, 1." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(64 160 255) = ArmorItemM : "Small armor, 25." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(64 160 255) = ArmorItemL : "Medium armor, 50." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(64 160 255) = ArmorItemXL : "Strong armor, 100." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(64 160 255) = ArmorItemXXL : "Super armor, 200." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 200 0) = ShellsItem : "Shotgun shells." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 200 0) = BulletsItem : "Bullets." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 200 0) = RocketsItem : "Rockets." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 200 0) = GrenadesItem : "Grenades." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 200 0) = ElectricityItem : "Laser cells." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 200 0) = CannonBallsItem : "Cannonballs." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 200 0) = AmmoPackItem : "Serious ammo pack: some of every ammo." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = ColtItem : "Schofield revolver." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = AutoShotgunItem : "Pump shotgun." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = DoubleShotgunItem : "Double-barrel coach gun." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = TommyGunItem : "Tommy gun." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = MiniGunItem : "Minigun." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = RocketLauncherItem : "Rocket launcher." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = GrenadeLauncherItem : "Grenade launcher." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = LaserItem : "Laser gun." []
+@PointClass base(Item) size(-24 -24 0, 24 24 32) color(255 128 255) = CannonItem : "SBC cannon." []
+@PointClass base(Item) size(-16 -16 0, 16 16 32) color(255 255 0) = KeyItem : "A key or artifact; doors and counters wait for it."
+[
+	key(integer) : "Key number" : 1
+]
+
+@PointClass base(Named) size(-16 -16 -16, 16 16 16) color(255 255 255) = MusicChanger : "Changes the music when triggered." []
+@PointClass base(Named) size(-16 -16 -16, 16 16 16) color(255 255 255) = MessageHolder : "A NETRICSA message the player receives when triggered." []
+@PointClass base(Named) size(-16 -16 -16, 16 16 16) color(255 255 255) = Copier : "Copies its target (an item or enemy) when triggered, such as extra items for co-op." []
+@PointClass base(Named) size(-16 -16 -16, 16 16 16) color(255 64 64) = Damager : "Damages its target when triggered."
+[
+	to_damage(target_destination) : "Target"
+	amount(float) : "Damage" : 1000
+]
+@PointClass base(Named) size(-16 -16 -16, 16 16 16) color(255 128 0) = Switch : "A lever or button that triggers its target when used."
+[
+	target(target_destination) : "Target"
+	event(integer) : "Event" : 2
+	off_target(target_destination) : "Off target"
+	off_event(integer) : "Off event" : 3
+]

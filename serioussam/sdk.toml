@@ -1,0 +1,22 @@
+id = "serioussam"
+name = "Serious Sam HD"
+version = "1"
+description = "Serious Sam HD: The First Encounter: world import with the level's architecture, models, textures, lights, enemies, items and triggers, read from the game's own .gro archives."
+plugins = ["serious"]
+units_per_meter = 39.37
+fgd = ["fgd/godot.fgd", "fgd/serioussam.fgd"]
+
+[textures]
+default = "Textures/Generic/Ground/StoneTiles_CM"
+trigger = "serious/trigger"
+
+[models]
+class = "prop_static"
+
+# The plugin reads the .gro archives (and any loose files under Content/), never writing to them.
+[files]
+roots = ["${serioussam}"]
+
+[paths.serioussam]
+prompt = "Serious Sam HD folder (the one holding All.gro, under Content/SeriousSamHD)"
+steam = { app = 41000, find = ["Content/SeriousSamHD"] }
