@@ -57,19 +57,53 @@
     {
       "id": "quake",
       "name": "Quake",
-      "version": "5",
+      "version": "6",
       "description": "id Software's Quake: .map import and export, WAD textures and ericw-tools compiles.",
       "author": "",
       "license": "",
       "homepage": "",
-      "download": "https://github.com/bearlikelion/MapCraftSDKs/releases/download/quake-5/quake-5.zip",
-      "sha256": "40cdf29f121f3efe9bc753b6ec25b87f1456ad9dfc6d13b29df9258e7cf29e09",
-      "size": 168707,
-      "min_mapcraft": "0.8.0",
+      "download": "https://github.com/bearlikelion/MapCraftSDKs/releases/download/quake-6/quake-6.zip",
+      "sha256": "92990528d8665c9ff927f1d3de450f7770ec724bff67693dea10ab71349edf67",
+      "size": 243282,
+      "min_mapcraft": "0.8.1",
       "plugins": [
         "quake"
       ],
       "logo": "quake/logo.jpg"
+    },
+    {
+      "id": "quake3",
+      "name": "Quake III Arena",
+      "version": "1",
+      "description": "id Software's Quake III Arena: .map import and export, the game's textures, shaders and models from its pk3 files, q3map2 compiles and Play in ioquake3.",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "https://github.com/bearlikelion/MapCraftSDKs/releases/download/quake3-1/quake3-1.zip",
+      "sha256": "c967dcffdc1c758ce01aa6f15a9b968fed2401d94c5a4f24b1b36b7463b35023",
+      "size": 227499,
+      "min_mapcraft": "0.8.1",
+      "plugins": [
+        "quake"
+      ],
+      "logo": "quake3/logo.jpg"
+    },
+    {
+      "id": "serioussam",
+      "name": "Serious Sam HD",
+      "version": "1",
+      "description": "Serious Sam HD: The First Encounter: world import with the level's architecture, models, textures, lights, enemies, items and triggers, read from the game's own .gro archives.",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "https://github.com/bearlikelion/MapCraftSDKs/releases/download/serioussam-1/serioussam-1.zip",
+      "sha256": "39c1d3579ae5109c3304cccabd567e660814a73ffba8829d5d3cd045a0ae8fda",
+      "size": 186837,
+      "min_mapcraft": "0.8.1",
+      "plugins": [
+        "serious"
+      ],
+      "logo": "serioussam/logo.jpg"
     },
     {
       "id": "surfsup",
