@@ -1,9 +1,11 @@
 # Counter-Strike: Source maps converted to SurfsUp, from File > Switch SDK's Convert or a BSP import.
 # Start, finish, stage and split zones are not entities in CS:S surf maps; the server's timer keeps them, so place them with Zone from Selection.
 
+# needs_flags 609 is every trigger flag that lets players in: Clients (1), Everything (64) and the two client vehicle flags (32, 512).
 # A landmark teleport keeps its landmark, the zone's Offset from.
 [classes.trigger_teleport]
 to = "teleport_zone"
+needs_flags = 609
 keys = { target = "next_stage", filtername = "filter_name" }
 remove = ["spawnflags", "StartDisabled"]
 
@@ -12,6 +14,7 @@ remove = ["spawnflags", "StartDisabled"]
 to = "bhop_zone"
 names = ["bhop"]
 not_names = ["nobhop", "no_bhop", "prevention", "tp_bhop"]
+needs_flags = 609
 remove = ["wait", "spawnflags", "StartDisabled", "startdisabled"]
 
 [classes.info_teleport_destination]
@@ -19,11 +22,13 @@ to = "teleport_destination"
 
 [classes.trigger_push]
 to = "zone_booster"
+needs_flags = 609
 keys = { speed = "boost_velocity" }
 remove = ["spawnflags", "alternateticksfix", "StartDisabled"]
 
 [classes.trigger_hurt]
 to = "kill_box"
+needs_flags = 609
 remove = ["damage", "damagecap", "damagetype", "damagemodel", "nodmgforce", "master", "spawnflags", "StartDisabled"]
 
 # SurfsUp has one spawn point.
