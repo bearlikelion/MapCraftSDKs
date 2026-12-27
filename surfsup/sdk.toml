@@ -29,8 +29,9 @@ roots = ["models"]
 class = "prop_static"
 
 # Imported Source maps read their stock textures from the game's packages; CS:S uses HL2's too.
+# Imported Quake maps carry their textures but not the palette, which is in Quake's id1/pak0.pak.
 [files]
-roots = ["${cstrike}", "${cstrike}/../hl2"]
+roots = ["${cstrike}", "${cstrike}/../hl2", "${quake}"]
 
 [paths.game]
 prompt = "SurfsUp game executable"
@@ -47,6 +48,10 @@ prompt = "SurfsUp Godot project folder, the one holding project.godot (developer
 [paths.cstrike]
 prompt = "Counter-Strike: Source game folder (the cstrike folder), for textures of imported BSP maps"
 steam = { app = 240, find = ["cstrike"] }
+
+[paths.quake]
+prompt = "Quake folder (the one holding id1), for the colors of imported Quake BSP maps"
+steam = { app = 2310 }
 
 # SurfsUp loads maps straight from the Maps folder next to its executable: a .mcpck holding the map and its custom pictures and models, else a plain .mcmap.
 # Started from Steam, the editor carries its own app id, which the game must not inherit.
